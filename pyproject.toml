@@ -1,0 +1,50 @@
+[project]
+name = "kaptive-plot"
+description = "Plotting library for Kaptive, the tool for in silico serotyping"
+authors = [{ name = "Tom Stanton", email = "tomdstanton@gmail.com" }]
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.9"
+dependencies = ["kaptive>=3.2.1", "matplotlib", "plotly"]
+keywords = ["bioinformatics", "serotyping", "microbiology"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dynamic = ["version"]
+[project.urls]
+Homepage = "https://tomdstanton.github.io/kaptive-plot/"
+Repository = "https://github.com/tomdstanton/kaptive-plot"
+Documentation = "https://tomdstanton.github.io/kaptive-plot/"
+
+[project.scripts]
+kaptive-plot = "kaptive_plot.cli:cli"
+
+[dependency-groups]
+test = ["pytest"]
+docs = ["mkdocs", "mkdocs-material", "mkdocs-api-autonav", "mkdocs-include-markdown-plugin", "mkdocstrings", "termynal",
+        "mkdocs-plotly-plugin"]
+dev = [{include-group = "test"}, {include-group = "docs"}]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kaptive_plot"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/kaptive_plot/_version.py"
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["tests", "src"]

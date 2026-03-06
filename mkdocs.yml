@@ -1,0 +1,74 @@
+site_name: Kaptive Plot Documentation
+repo_url: https://github.com/tomdstanton/kaptive-plot
+site_url: https://tomdstanton.github.io/kaptive-plot
+site_description: Plotting library for Kaptive, the tool for _in silico_ serotyping
+site_author: Tom Stanton
+edit_uri: edit/main/docs/
+repo_name: tomdstanton/kaptive-plot
+copyright: Maintained by <a href="https://github.com/tomdstanton">Tom Stanton</a>.
+watch: [mkdocs.yml, README.md, src]
+
+nav:
+  - Home: index.md
+
+plugins:
+  - search
+  - termynal:
+      prompt_literal_start:
+        - "$"
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: "google"
+  - api-autonav:
+      modules: ['src/kaptive_plot']
+      nav_section_title: "API Reference"
+  - include-markdown
+  - plotly
+
+theme:
+  name: material
+  palette:
+    # Palette toggle for light mode
+    - scheme: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - scheme: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - toc.follow
+    - content.action.edit
+
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/tomdstanton/kaptive-plot
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/kaptive-plot
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      title: On this page
+  - pymdownx.arithmatex:
+      generic: true
+  - admonition
+  - footnotes
+  - pymdownx.superfences:
+      custom_fences:
+        - name: plotly
+          class: plotly
+          format: !!python/name:mkdocs_plotly_plugin.fences.fence_plotly
